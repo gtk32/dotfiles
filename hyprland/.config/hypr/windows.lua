@@ -38,6 +38,17 @@ hl.window_rule({
 hl.window_rule({ match = { class = "steam", title = "Friends List" }, size = { 460, 800 } })
 hl.window_rule({ match = { class = "^(steam_app_306130)$" }, float = true, no_initial_focus = true })
 
+
+-----------
+--- MPV ---
+-----------
+
+hl.window_rule({ match = { class = "^(mpv|io\\.mpv\\.Mpv)$" },
+  float = true,
+  size = { "monitor_w*0.5", "monitor_h*0.5" },
+  center = true,
+})
+
 -----------
 --- OTHER ---
 -----------
