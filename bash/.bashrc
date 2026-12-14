@@ -4,8 +4,8 @@ if [ -f /etc/bashrc ]; then
 fi
 
 # User specific environment
-if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:" ]]; then
-  PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+if ! [[ "$PATH" =~ "$HOME/.local/bin:$HOME/bin:$HOME/.npm-global/bin:" ]]; then
+  PATH="$HOME/.local/bin:$HOME/bin:$HOME/.npm-global/bin:$PATH"
 fi
 export PATH
 
@@ -52,3 +52,8 @@ eval "$(zoxide init --cmd cd bash)"
 [[ -f ~/.bashscripts ]] && source ~/.bashscripts
 
 unset rc
+export PATH="$HOME/.npm-global/bin:$PATH"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/geert/.local/bin:$PATH"

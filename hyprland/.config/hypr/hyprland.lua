@@ -63,9 +63,17 @@ hl.config({
       natural_scroll = false,
     },
   },
-  -- HDR uit anders rendert Citrix niet.
+  -- Color management & HDR volledig uit: voorkomt modeset-blackouts en
+  -- kleurbugs bij fullscreen Chrome (Citrix Lite), MPV en games in Hyprland 0.57.x.
   render = {
-        cm_auto_hdr = 0,
+    cm_enabled = false,
+    cm_auto_hdr = 0,
+    non_shader_cm = 0,
+    use_fp16 = 0,
+    send_content_type = false,
+  },
+  experimental = {
+    wp_cm_1_2 = false,
   },
 })
 
