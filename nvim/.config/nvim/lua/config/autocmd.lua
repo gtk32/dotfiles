@@ -33,14 +33,11 @@ vim.filetype.add({
   },
 })
 
--- highlight yank
-vim.api.nvim_create_autocmd("TextYankPost", {
-	group = vim.api.nvim_create_augroup("highlight_yank", { clear = true }),
-	pattern = "*",
-	desc = "highlight selection on yank",
-	callback = function()
-		vim.highlight.on_yank({ timeout = 200, visual = true })
-	end,
+-- Highlight yanked text (Neovim 0.13 API: vim.hl.hl_op)
+vim.api.nvim_create_autocmd('TextYankPost', {
+  group = vim.api.nvim_create_augroup('highlight_yank', { clear = true }),
+  desc = 'Highlight selection on yank',
+  callback = function()
+    vim.hl.hl_op({ timeout = 200 })
+  end,
 })
-
-
