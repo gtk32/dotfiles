@@ -1,16 +1,9 @@
-return {
-  {
-    "bluz71/vim-moonfly-colors",
-    name = "moonfly",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      vim.cmd.colorscheme("moonfly")  -- safe: runs after plugin is loaded
-    end,
+vim.cmd.colorscheme('moonfly')
+
+require('nvim-web-devicons').setup()
+
+require('lualine').setup({
+  options = {
+    theme = 'moonfly',
   },
-  {
-    'nvim-lualine/lualine.nvim',
-    dependencies = { 'nvim-tree/nvim-web-devicons' },
-    opts = { theme = 'moonfly' } -- change here your lualine theme
-  },
-}
+})

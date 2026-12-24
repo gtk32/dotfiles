@@ -15,12 +15,28 @@ local sections = {
       { "<leader>fh",     "search help docs (mini.pick)" },
       { "<leader>cd",     "open Oil file manager" },
       { "<leader>k",      "diagnostics -> location list" },
-      { "[d  ]d",         "previous / next diagnostic" },
+      { "[d  ]d",         "previous / next diagnostic (with float)" },
       { "<C-Tab>",        "next buffer (bufferline)" },
       { "<C-q>",          "close (delete) current buffer" },
       { "<C-PageUp/Down>", "move to split above / below" },
       { "D  C",           "delete / change to EOL, NO yank" },
-      { "<C-c>",          "(insert mode) leave insert mode" },
+      { "jj  <C-c>",      "(insert/visual) leave mode" },
+    },
+  },
+  {
+    "LSP / COMPLETION / NEOVIM 0.13",
+    {
+      { "K",              "hover documentation (LSP)" },
+      { "gd",             "go to definition (LSP)" },
+      { "grn  gra",       "rename symbol / code actions (LSP)" },
+      { "grr  gri  grt",  "references / implementation / type def (LSP)" },
+      { "gO",             "document symbols (LSP)" },
+      { "<Tab>  <S-Tab>", "(insert) next / prev completion item" },
+      { "<C-y>  <C-e>",   "(insert) accept / cancel completion" },
+      { "Q  gQ  <C-l>",   "multicursor: add / restore / clear" },
+      { ":Undotree",      "open built-in visual undo tree" },
+      { ":packupdate",    "update vim.pack plugins (:write to confirm)" },
+      { "ZR  :restart",   "restart Neovim keeping current session" },
     },
   },
   {
@@ -39,7 +55,6 @@ local sections = {
       { ";  ,",           "repeat last f/t (next / previous)" },
       { "*  #",           "search word under cursor (fwd / back)" },
       { "/  ?",           "search forward / backward; n/N = next/prev" },
-      { "gd",             "go to definition (LSP)" },
       { "<C-o>  <C-i>",   "jump back / forward (jumplist)" },
       { "mx  'x",         "set mark x / jump to mark x" },
       { "''",             "jump back to position before last jump" },
@@ -164,8 +179,8 @@ function M.open()
     title_pos = "center",
   })
 
-  vim.keymap.set("n", "q", close, { buffer = buf, nowait = true, silent = true })
-  vim.keymap.set("n", "<Esc>", close, { buffer = buf, nowait = true, silent = true })
+  vim.keymap.set("n", "q", close, { buf = buf, nowait = true, silent = true })
+  vim.keymap.set("n", "<Esc>", close, { buf = buf, nowait = true, silent = true })
 end
 
 return M
